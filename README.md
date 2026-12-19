@@ -53,7 +53,7 @@ python -B scripts/check_public_docs.py
 python -I -S -B -m unittest discover -s tests -v
 ```
 
-默认克隆检出仓库默认分支。PR 审查时按 [交付清单](reports/repository_organization_20261123/final_release_checklist.md) 核对整理分支。轻量 CI 含文档、25 项标准库单元测试和静态检查。独立 CI 作业在 `python -O` 下执行 8 项 Task03 合成报告测试。16 项 PyTorch 合成测试在本地另行运行。
+默认克隆检出仓库默认分支。PR 审查时按 [交付清单](reports/repository_organization_20261123/final_release_checklist.md) 核对整理分支。轻量 CI 含文档、25 项标准库单元测试和静态检查。独立 CI 作业在 `python -O` 下执行 8 项 Task03 合成报告测试。34 项 PyTorch 测试在本地另行运行。
 
 需要复现数据时，在独立环境中执行 `python -m pip install -r requirements-data.txt`。从 [Day 01 复现指南](docs/reproducing_day01.md) 调用官方下载与处理脚本，原始文件位于 `data/raw/<Run>`，标准化产物位于 `data/processed/<Artifacts>`。CPU 模型依赖见 [requirements-cnn.txt](requirements-cnn.txt)，训练或报告入口见 [脚本索引](scripts/README.md)；CUDA 为 [Task03 协议](docs/gru_task03_protocol.md) 和 [Mamba 环境](experiments/mamba_baseline_d_seed42_20261122/docs/environment.md)。
 
@@ -72,3 +72,7 @@ python -I -S -B -m unittest discover -s tests -v
 后续方向为多受试者划分、多随机种子、分受试者分析坐站错分，以及在共同环境中测量运行成本。[项目进度和证据缺口](PROGRESS.md)
 
 数据引用：[Human Activity Recognition Using Smartphones · DOI 10.24432/C54S4K](https://doi.org/10.24432/C54S4K)。
+
+## 第五次学习多视图实验
+
+同一惯性窗口的标准化时序与 STFT 表示用于七组模型比较，完成 18 次训练和三组决策融合。测试 Macro-F1 的三种子均值与样本标准差分别为决策融合 98.154 ± 0.302%、特征拼接 97.322 ± 0.603%。跨注意力相对拼接平均低 0.592 个百分点。三个种子共享受试者划分，官方测试集在历史研究中曾使用。[实验报告和复算表](reports/fifth_v1/README.md) · [学习记录](learning_notes/fifth_v1.md)

@@ -53,7 +53,7 @@ python -B scripts/check_public_docs.py
 python -I -S -B -m unittest discover -s tests -v
 ```
 
-The clone checks out the repository's default branch. PR reviewers can find the organization branch in the [release checklist](reports/repository_organization_20261123/final_release_checklist.md). Lightweight CI runs documentation checks, 25 standard-library unit tests, and static checks. A separate job runs eight synthetic Task03 reporting tests under `python -O`. The 16 synthetic PyTorch tests run locally.
+The clone checks out the repository's default branch. PR reviewers can find the organization branch in the [release checklist](reports/repository_organization_20261123/final_release_checklist.md). Lightweight CI runs documentation checks, 25 standard-library unit tests, and static checks. A separate job runs eight synthetic Task03 reporting tests under `python -O`. The 34 PyTorch tests run locally.
 
 For data reproduction, run `python -m pip install -r requirements-data.txt` in an isolated environment. Follow the official download and processing commands in the [Day 01 guide](docs/reproducing_day01.md). Raw files go to `data/raw/<Run>` and standardized artifacts to `data/processed/<Artifacts>`. See [CPU dependencies](requirements-cnn.txt), [training and reporting entry points](scripts/README.md), and the CUDA environments for [Task03](docs/gru_task03_protocol.md) and [Mamba](experiments/mamba_baseline_d_seed42_20261122/docs/environment.md).
 
@@ -72,3 +72,7 @@ For data reproduction, run `python -m pip install -r requirements-data.txt` in a
 Future work covers additional participant splits and training seeds, participant-level sitting/standing error analysis, and runtime measurement in a shared environment. [Project status and evidence gaps](PROGRESS.md)
 
 Dataset reference: [Human Activity Recognition Using Smartphones · DOI 10.24432/C54S4K](https://doi.org/10.24432/C54S4K).
+
+## Fifth-study multi-view experiment
+
+Standardized time series and STFT log magnitudes from each inertial window form two views. Six trainable structures use seeds 42, 43, and 44, giving 18 training runs. Three decision-fusion results average the probabilities of the matching single-branch checkpoints. Test Macro-F1 is 98.154 ± 0.302% for decision fusion and 97.322 ± 0.603% for feature concatenation, reported as mean ± sample standard deviation. Cross-attention is 0.592 percentage points below concatenation on average. All seeds share a participant split, and the official test set has been used in earlier project studies. The archive provides a 16-page Chinese report, per-run aggregates, 15 chart sets, an exact-byte manifest, and public verification commands. [Report and reproduction](reports/fifth_v1/README.md) · [Learning record](learning_notes/fifth_v1.md)

@@ -71,3 +71,9 @@ python -B scripts/report_gru_task03.py "$RUNS" "$FROZEN_DATA" "$NEW_REPORT"
 ## 历史归档工具
 
 [archive_day01_20261028.py](archive_day01_20261028.py) 与 [prepare_day01_git_sync.py](prepare_day01_git_sync.py) 保留当日归档操作，使用固定日期、快照及独占输出目录，不属于可反复执行的通用数据API。阅读历史实现即可，不要为重新运行它们而删除已有成果。
+
+## 第五次学习多视图实验
+
+[公开复核](verify_fifth.py) 使用标准库核对 60 项字节和汇总统计，增加 `--local` 可核对可信原件中的 18 对权重、21 组测试及逐窗口预测。[STFT 构建与只读验证](lesson06_stft/build.py) · [配对加载器验证](verify_lesson06_dataloader.py)
+
+[正式流水线](fifth_pipeline.py) · [历史训练入口](fifth.py) · [指标复算](fifth_analyze.py) · [图表](fifth_figures.py) · [报告生成](fifth_report.py)。训练与绘图入口固定使用历史路径，重新实验使用独立副本和新的配置及输出。分析支持 `--out` 写入新目录，报告生成支持 `--out`，其输入摘要对应当前归档结果。[数据、依赖、命令与输出约定](../reports/fifth_v1/README.md)

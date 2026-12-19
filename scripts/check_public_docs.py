@@ -62,6 +62,7 @@ PAGES = [
     'reports/repository_organization_20261123/security_audit.md',
     'reports/repository_organization_20261123/skill_verification.md',
     'reports/repository_organization_20261123/final_release_checklist.md',
+    'reports/fifth_v1/README.md', 'learning_notes/fifth_v1.md',
 ]
 SKILL = '.agents/skills/uci-har-experiment-workflow/SKILL.md'
 REGISTRY = 'docs/experiment_registry.md'

@@ -9,3 +9,5 @@
 7. [报告总索引](../reports/README.md) · [第四次学习规划最终报告](../reports/fourth_plan_final_archive_20261123/report.pdf)。
 
 [权威进度](../PROGRESS.md) · [归档勘误](fourth_plan_archive_errata.md) · [整理前审计](repository_audit_20261123.md) · [开源组织参考](project_organization_references.md)
+
+[第五次学习多视图实验](../reports/fifth_v1/README.md) 提供 16 页报告、15 组图、21 组结果、冻结配置、模型与公开及本地复核命令。[学习记录](../learning_notes/fifth_v1.md)

@@ -30,3 +30,11 @@ description: Audit or summarize archived SequenceModel-HAR-Lab runs, generate a 
 ## 核验与归档
 
 回查输入 SHA-256 和历史 Git 差异。完成正式归档后更新实验注册表及报告索引。分别登记同期记录、重建记录和历史原件缺口；证据不全标 PARTIAL。运行项目测试、文档检查及暂存区审查。仅按授权提交源码、公开配置、汇总指标及报告，通过正常推送核对远程 SHA。通过 Skill 构建报告、发起训练和自动加载完整指令分别记证据。
+
+## 第五次学习 Raw 与 STFT 双视图
+
+先读 [第五次实验归档](../../../reports/fifth_v1/README.md)，按任务范围使用公开汇总或本地可信原件。公开复核从仓库根目录运行 `python -B -X utf8 scripts/verify_fifth.py`，使用标准库检查 60 项字节和统计。本地原件可访问时使用 `python -B -X utf8 scripts/verify_fifth.py --local`，复核 18 次训练、三组决策融合、61,887 条预测和 439 条历史。运行前核对冻结数据、配置和所需 CPU 依赖。
+
+配置与流程图冻结于 `eaaeb86`，模型和训练入口通过 18 份运行身份的 SHA-256 关联。历史来源按各自记录追溯。`fifth_pipeline.py` 固定使用 `outputs/fifth_v1`，`fifth_figures.py` 固定使用历史分析和图目录。新实验使用独立副本与新配置。`fifth_analyze.py --out <新目录>` 会执行固定示例前向，`fifth_report.py --out <新目录>` 以历史输入摘要核对本次专用解读，目标目录需已有 `figures/`。详细命令、保护行为和来源见归档说明。
+
+科研专题第 17—20 节已有学生确认预习的记录，详细笔记待归档。八道理解题按已有材料归纳，学生原话与工程推导的出处依现有档案登记。

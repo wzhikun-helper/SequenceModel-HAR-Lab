@@ -1,6 +1,6 @@
 # 实验注册表
 
-本表登记已归档的 15 个独立训练运行。结果以所链接的原始 `test_metrics.json` 为准。四个 Seed42 基线与 CNN 九组消融合并时共用 A42。Task03 GPU Seed42 和历史 CPU GRU B 分别计入。公开归档核对与私有原件覆盖分别记录，项目当前验收状态见 [PROGRESS](../PROGRESS.md)。
+本表登记历史 15 个独立训练运行，并在第五次学习节追加 18 次训练和三组决策融合，共 33 个独立训练运行及三组派生融合结果。历史运行结果以所链接的原始 `test_metrics.json` 为准。四个 Seed42 基线与 CNN 九组消融合并时共用 A42。Task03 GPU Seed42 和历史 CPU GRU B 分别计入。公开归档核对与私有原件覆盖分别记录，项目当前验收状态见 [PROGRESS](../PROGRESS.md)。
 
 ## 四模型 Seed42
 
@@ -59,3 +59,33 @@ Git 列固定的是归档提交。运行时源码或预备提交以该行 SHA-25
 | GRU Task03 | `task03/seed42` | 42 | [7a3dc52](https://github.com/wzhikun-helper/SequenceModel-HAR-Lab/commit/7a3dc521cbe31011be89e215177c135cebe410ce) | [配置](../reports/gru_multiseed_task03_20261123/seed42/config.yaml) | [历史](../reports/gru_multiseed_task03_20261123/seed42/training_history.csv) | [指标](../reports/gru_multiseed_task03_20261123/seed42/test_metrics.json) | [复算](../reports/gru_multiseed_task03_20261123/seed42/independent_verification.json) | [Best/Last](../reports/gru_multiseed_task03_20261123/seed42/training_result.json) | [SHA-256](../reports/gru_multiseed_task03_20261123/seed42/SHA256SUMS) | [报告](../reports/gru_multiseed_task03_20261123/README.md) | [RTX 3090](../reports/gru_multiseed_task03_20261123/input_audit.json) | PARTIAL |
 | GRU Task03 | `task03/seed43` | 43 | [7a3dc52](https://github.com/wzhikun-helper/SequenceModel-HAR-Lab/commit/7a3dc521cbe31011be89e215177c135cebe410ce) | [配置](../reports/gru_multiseed_task03_20261123/seed43/config.yaml) | [历史](../reports/gru_multiseed_task03_20261123/seed43/training_history.csv) | [指标](../reports/gru_multiseed_task03_20261123/seed43/test_metrics.json) | [复算](../reports/gru_multiseed_task03_20261123/seed43/independent_verification.json) | [Best/Last](../reports/gru_multiseed_task03_20261123/seed43/training_result.json) | [SHA-256](../reports/gru_multiseed_task03_20261123/seed43/SHA256SUMS) | [报告](../reports/gru_multiseed_task03_20261123/README.md) | [RTX 3090](../reports/gru_multiseed_task03_20261123/input_audit.json) | PARTIAL |
 | GRU Task03 | `task03/seed44` | 44 | [7a3dc52](https://github.com/wzhikun-helper/SequenceModel-HAR-Lab/commit/7a3dc521cbe31011be89e215177c135cebe410ce) | [配置](../reports/gru_multiseed_task03_20261123/seed44/config.yaml) | [历史](../reports/gru_multiseed_task03_20261123/seed44/training_history.csv) | [指标](../reports/gru_multiseed_task03_20261123/seed44/test_metrics.json) | [复算](../reports/gru_multiseed_task03_20261123/seed44/independent_verification.json) | [Best/Last](../reports/gru_multiseed_task03_20261123/seed44/training_result.json) | [SHA-256](../reports/gru_multiseed_task03_20261123/seed44/SHA256SUMS) | [报告](../reports/gru_multiseed_task03_20261123/README.md) | [RTX 3090](../reports/gru_multiseed_task03_20261123/input_audit.json) | PARTIAL |
+
+## 第五次学习多视图实验
+
+新增 18 次独立训练和三组复用单分支权重的决策融合。配置与流程图冻结于 `eaaeb86`，训练身份由配置、模型和训练源码 SHA-256 关联。公开指标、检查点指纹与历史位于同源表中，本机原件通过 `scripts/verify_fifth.py --local` 核对。公开字节与统计通过 `scripts/verify_fifth.py` 核对。[完整归档与环境](../reports/fifth_v1/README.md) · [配置](../configs/fifth_v1.json) · [运行与权重指纹](../reports/fifth_v1/tables/runs.csv) · [历史](../reports/fifth_v1/tables/history.csv) · [分析检查](../reports/fifth_v1/tables/checks.json)
+
+| 模型 | Seed | Run ID | 验证 Macro-F1（%） | 测试 Macro-F1（%） | 部署参数量 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| R | 42 | `R_seed42` | 96.703 | 93.955 | 95,558 |
+| I | 42 | `I_seed42` | 91.211 | 94.183 | 95,974 |
+| C | 42 | `C_seed42` | 97.731 | 97.382 | 191,526 |
+| D | 42 | `D_seed42` | 96.126 | 98.313 | 191,532 |
+| Gpost | 42 | `Gpost_seed42` | 97.957 | 97.293 | 223,654 |
+| Gpre | 42 | `Gpre_seed42` | 97.391 | 97.166 | 223,654 |
+| X | 42 | `X_seed42` | 97.719 | 96.979 | 257,830 |
+| R | 43 | `R_seed43` | 96.481 | 94.335 | 95,558 |
+| I | 43 | `I_seed43` | 91.868 | 94.983 | 95,974 |
+| C | 43 | `C_seed43` | 97.402 | 97.894 | 191,526 |
+| D | 43 | `D_seed43` | 96.549 | 98.344 | 191,532 |
+| Gpost | 43 | `Gpost_seed43` | 96.567 | 97.558 | 223,654 |
+| Gpre | 43 | `Gpre_seed43` | 97.720 | 96.663 | 223,654 |
+| X | 43 | `X_seed43` | 97.301 | 96.528 | 257,830 |
+| R | 44 | `R_seed44` | 96.728 | 94.282 | 95,558 |
+| I | 44 | `I_seed44` | 89.857 | 95.054 | 95,974 |
+| C | 44 | `C_seed44` | 96.711 | 96.692 | 191,526 |
+| D | 44 | `D_seed44` | 95.509 | 97.806 | 191,532 |
+| Gpost | 44 | `Gpost_seed44` | 96.918 | 96.797 | 223,654 |
+| Gpre | 44 | `Gpre_seed44` | 97.089 | 98.110 | 223,654 |
+| X | 44 | `X_seed44` | 97.124 | 96.684 | 257,830 |
+
+Run ID 对应本地 `outputs/fifth_v1/formal/<Run ID>`。R、I、C、Gpost、Gpre、X 各含 Best/Last 权重，D 关联同种子 R/I 的 Best。指标、历史和清单的公开核验与本机逐预测核验均由归档入口提供。

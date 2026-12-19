@@ -22,3 +22,7 @@
 - 失败记录保留原含义。Day 01 的 `audit/` 为首次序列化失败现场；有效结果在 `audit02/`。历史 Git 状态和机器路径按归档时间解读。[课程原始归档](day01_archive_20261028_run01/archive_report.md)
 
 [PR #1 最终交付清单](repository_organization_20261123/final_release_checklist.md) · [公开安全审计](repository_organization_20261123/security_audit.md) · [新会话 Skill 复核](repository_organization_20261123/skill_verification.md)
+
+## 第五次学习多视图实验
+
+[实验结果、16 页中文报告与复现](fifth_v1/README.md) · [21 组逐运行结果](fifth_v1/tables/runs.csv) · [14 组配对比较](fifth_v1/tables/paired.csv) · [60 项校验清单](fifth_v1/SHA256SUMS)。

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="240.6645pt" viewBox="0 0 684 240.6645" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-18T23:26:32.394359</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.5, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 240.6645 
+L 684 240.6645 
+L 684 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.36 113.38146 
+L 129.96 113.38146 
+Q 136.656 113.38146 136.656 107.0613 
+L 136.656 70.1937 
+Q 136.656 63.87354 129.96 63.87354 
+L 18.36 63.87354 
+Q 11.664 63.87354 11.664 70.1937 
+L 11.664 107.0613 
+Q 11.664 113.38146 18.36 113.38146 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 174.6 113.38146 
+L 286.2 113.38146 
+Q 292.896 113.38146 292.896 107.0613 
+L 292.896 70.1937 
+Q 292.896 63.87354 286.2 63.87354 
+L 174.6 63.87354 
+Q 167.904 63.87354 167.904 70.1937 
+L 167.904 107.0613 
+Q 167.904 113.38146 174.6 113.38146 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 342 113.38146 
+L 453.6 113.38146 
+Q 460.296 113.38146 460.296 107.0613 
+L 460.296 70.1937 
+Q 460.296 63.87354 453.6 63.87354 
+L 342 63.87354 
+Q 335.304 63.87354 335.304 70.1937 
+L 335.304 107.0613 
+Q 335.304 113.38146 342 113.38146 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 509.4 113.38146 
+L 621 113.38146 
+Q 627.696 113.38146 627.696 107.0613 
+L 627.696 70.1937 
+Q 627.696 63.87354 621 63.87354 
+L 509.4 63.87354 
+Q 502.704 63.87354 502.704 70.1937 
+L 502.704 107.0613 
+Q 502.704 113.38146 509.4 113.38146 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 18.36 213.45066 
+L 129.96 213.45066 
+Q 136.656 213.45066 136.656 207.1305 
+L 136.656 170.2629 
+Q 136.656 163.94274 129.96 163.94274 
+L 18.36 163.94274 
+Q 11.664 163.94274 11.664 170.2629 
+L 11.664 207.1305 
+Q 11.664 213.45066 18.36 213.45066 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 174.6 213.45066 
+L 286.2 213.45066 
+Q 292.896 213.45066 292.896 207.1305 
+L 292.896 170.2629 
+Q 292.896 163.94274 286.2 163.94274 
+L 174.6 163.94274 
+Q 167.904 163.94274 167.904 170.2629 
+L 167.904 207.1305 
+Q 167.904 213.45066 174.6 213.45066 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 342 213.45066 
+L 453.6 213.45066 
+Q 460.296 213.45066 460.296 207.1305 
+L 460.296 170.2629 
+Q 460.296 163.94274 453.6 163.94274 
+L 342 163.94274 
+Q 335.304 163.94274 335.304 170.2629 
+L 335.304 207.1305 
+Q 335.304 213.45066 342 213.45066 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 509.4 213.45066 
+L 621 213.45066 
+Q 627.696 213.45066 627.696 207.1305 
+L 627.696 170.2629 
+Q 627.696 163.94274 621 163.94274 
+L 509.4 163.94274 
+Q 502.704 163.94274 502.704 170.2629 
+L 502.704 207.1305 
+Q 502.704 213.45066 509.4 213.45066 
+z
+" clip-path="url(#p89982f98b6)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="74.16" y="91.106016" transform="rotate(-0 74.16 91.106016)">Raw [B,128,9]</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 9px 'Microsoft YaHei'" transform="translate(206.568281 85.670719)">Conv1d ×3</text>
+    <text style="font: 9px 'Microsoft YaHei'" transform="translate(214.091719 96.541312)">池化 ×2</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="397.8" y="91.106016" transform="rotate(-0 397.8 91.106016)">[B,128,32]</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="565.2" y="91.106016" transform="rotate(-0 565.2 91.106016)">GAP [B,128]</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="74.16" y="191.175216" transform="rotate(-0 74.16 191.175216)">STFT [B,9,17,17]</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 9px 'Microsoft YaHei'" transform="translate(206.568281 185.739919)">Conv2d ×3</text>
+    <text style="font: 9px 'Microsoft YaHei'" transform="translate(214.091719 196.610512)">池化 ×2</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="397.8" y="191.175216" transform="rotate(-0 397.8 191.175216)">[B,128,4,4]</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="565.2" y="191.175216" transform="rotate(-0 565.2 191.175216)">GAP [B,128]</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 137.538501 88.6275 
+Q 152.27816 88.6275 165.899786 88.6275 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 161.899786 86.6275 
+L 165.899786 88.6275 
+L 161.899786 90.6275 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 293.782588 88.6275 
+Q 314.100678 88.6275 333.300735 88.6275 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 329.300735 86.6275 
+L 333.300735 88.6275 
+L 329.300735 90.6275 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 461.182588 88.6275 
+Q 481.500678 88.6275 500.700735 88.6275 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 496.700735 86.6275 
+L 500.700735 88.6275 
+L 496.700735 90.6275 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 137.538501 188.6967 
+Q 152.27816 188.6967 165.899786 188.6967 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 161.899786 186.6967 
+L 165.899786 188.6967 
+L 161.899786 190.6967 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 293.782588 188.6967 
+Q 314.100678 188.6967 333.300735 188.6967 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 329.300735 186.6967 
+L 333.300735 188.6967 
+L 329.300735 190.6967 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 461.182588 188.6967 
+Q 481.500678 188.6967 500.700735 188.6967 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 496.700735 186.6967 
+L 500.700735 188.6967 
+L 496.700735 190.6967 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font: 12px 'Microsoft YaHei'; text-anchor: middle" x="342" y="16.7925" transform="rotate(-0 342 16.7925)">公共编码器（教学示意）</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p89982f98b6">
+   <rect x="7.2" y="22.7925" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "status": "ANALYSIS_PASS",
+  "trained": 18,
+  "decision": 3,
+  "predictions": 61887,
+  "epoch_records": 439,
+  "D": [
+    {
+      "seed": 42,
+      "max_error": 0.0,
+      "both_correct": 2616,
+      "violations": 0,
+      "ties": 0
+    },
+    {
+      "seed": 43,
+      "max_error": 0.0,
+      "both_correct": 2650,
+      "violations": 0,
+      "ties": 0
+    },
+    {
+      "seed": 44,
+      "max_error": 0.0,
+      "both_correct": 2649,
+      "violations": 0,
+      "ties": 0
+    }
+  ],
+  "config_sha": "020a6f0a79a67b5b9cd04167189ccdb9953589f16b0e52e73164beaadbb9606a",
+  "cache_seal": "5b9dd290a40c21aaa2b0a0d65a5c22b252b18adc749299f1bd20d89a35d83172"
+}
