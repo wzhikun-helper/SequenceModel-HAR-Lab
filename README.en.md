@@ -1,14 +1,64 @@
 # SequenceModel-HAR-Lab
 
-**Subject-disjoint activity recognition, parameter-matched ablations, and training variability.**
+[简体中文](README.md) · English · [Experiment registry](docs/experiment_registry.md#第五次学习多视图实验) · [Project status](PROGRESS.md)
 
-[简体中文](README.md) · English · [Documentation](docs/README.md) · [Experiment registry](docs/experiment_registry.md) · [Project status](PROGRESS.md)
+## Study 5: Do time and time–frequency views of the same motion complement each other?
 
-## Data and evaluation
+[Desktop report · 14 pages](reports/fifth_delivery/report.pdf) · [Mobile report · 28 pages](reports/fifth_delivery/mobile.pdf) · [Lecture checklist](reports/fifth_delivery/CHECKLIST.md) · [Original report · 16 pages](reports/fifth_v1/report.pdf) · Reports in Chinese
 
-[UCI HAR](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) contains 10,299 inertial windows from 30 participants. Each window is **128 × 9**, sampled at **50 Hz**, with six activity classes. Training, validation, and official test contain **17 / 4 / 9** disjoint participants and **6,037 / 1,315 / 2,947** windows. Channel standardization is fitted on training data only. Validation Macro-F1 selects the checkpoint, with validation loss breaking exact ties. The official test set is reserved for final evaluation. [Frozen protocol, labels, and signals](docs/data_protocol.md)
+On six-class UCI HAR, **feature concatenation (C) outscored each single branch on the test set for all three seeds**. Averaging the two branches’ class probabilities (D) scored 0.832 percentage points higher than C on average on the test set, but 1.220 points lower on validation. The rankings reverse, so the test ranking should not guide model selection.
 
-## Four Seed42 baselines
+![One window feeds a temporal CNN and a spectrogram CNN. Four models fuse features; D averages the class probabilities of R and I.](docs/fifth-views.svg)
+
+Raw denotes standardized time series. The second view is the log magnitude of the short-time Fourier transform (STFT) of the same window, not an independent sensor. The diagram shows encoder designs, not shared trained weights. Only D reuses the best R and I checkpoints from the same seed. In X, 32 temporal positions query 16 spectrogram positions. [Implementation](src/har_lab/fusion.py) · [Frozen configuration](configs/fifth_v1.json)
+
+### Seven comparisons across three seeds
+
+Scores are six-class Macro-F1 (%). Columns 42–44 identify seeds; SD is the sample standard deviation in percentage points. Six models trained separately for each seed yield 18 runs. Three additional D evaluations bring the total to 21 results.
+
+| Group | Method | Test 42 | Test 43 | Test 44 | Test mean ± SD | Val. mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| R | Time series | 93.955 | 94.335 | 94.282 | 94.191 ± 0.206 | 96.637 |
+| I | Spectrogram | 94.183 | 94.983 | 95.054 | 94.740 ± 0.484 | 90.979 |
+| C | Pooled concatenation | 97.382 | 97.894 | 96.692 | 97.322 ± 0.603 | 97.282 |
+| D | Probability average | 98.313 | 98.344 | 97.806 | 98.154 ± 0.302 | 96.061 |
+| Gpost | Gate after pooling | 97.293 | 97.558 | 96.797 | 97.216 ± 0.386 | 97.147 |
+| Gpre | Gate at four positions, then pool | 97.166 | 96.663 | 98.110 | 97.313 ± 0.735 | 97.400 |
+| X | Raw queries STFT | 96.979 | 96.528 | 96.684 | 96.730 ± 0.229 | 97.381 |
+
+X has 66,304 more parameters than C but scored lower on all three seeds, by 0.592 points on average. Gpre beat C on seed 44 but not on the other two. Sections 07–08 show how fusion can both correct and introduce sitting/standing errors.
+
+[Per-run results](reports/fifth_v1/tables/runs.csv) · [Summary statistics](reports/fifth_v1/tables/summary.csv) · [Paired differences](reports/fifth_v1/tables/paired.csv) · [Confusion matrices](reports/fifth_v1/tables/confusions.csv)
+
+### Evaluation scope and differences from the lecture
+
+- [UCI HAR protocol](docs/data_protocol.md): 10,299 windows from 30 people, with 128 samples at 50 Hz on nine channels. Training, validation and official test sets contain 17, 4 and 9 disjoint participants (6,037, 1,315 and 2,947 windows). Only training data determined the standardization parameters.
+- Checkpoints were selected by validation Macro-F1, then lower validation loss, then earlier epoch. All 18 selections were locked before scheduled testing. **Earlier studies used this official test set.** The seeds share a single participant split: their spread measures training variability, not generalization across splits.
+- **Strict replication of the lecture architecture: PARTIAL.** The STFT shape was `9×17×17`, not `9×9×29`. Both encoders, Gpre and X also differ. The two editions share [LaTeX source](reports/fifth_delivery/report.tex). Sections 01–02 document the differences; sections 09–12 cover the eight questions.
+
+## Three-minute public check
+
+Use Git and Python 3 (e.g. 3.11) in a new parent directory. Allow extra time for downloading. If already on this branch, start with the first Python command at the repository root.
+
+```sh
+git clone --branch experiment/fifth-har-v1 --single-branch https://github.com/wzhikun-helper/SequenceModel-HAR-Lab.git
+cd SequenceModel-HAR-Lab
+python -I -S -B -X utf8 scripts/verify_fifth.py
+python -I -S -B -X utf8 reports/fifth_delivery/verify.py
+python -B -X utf8 scripts/check_public_docs.py
+python -I -S -B -m unittest discover -s tests -v
+```
+
+Look for `PUBLIC_PASS` (60 archived files and statistics), `DELIVERY_PASS` (30 delivery files and report values), documentation `PASS` and unit test `OK`. These standard-library checks neither download data nor run models or render PDFs. They do not validate private checkpoints or per-window predictions. [Scope and dependencies](docs/verification.md) · [Study 5 CI](.github/workflows/fifth-public.yml)
+
+## Earlier studies and learning records
+
+[Signals and data](docs/day01/README.md) · [CNN implementation](docs/day02_cnn.md) · [Study 4 and 48 questions](reports/fourth_plan_final_archive_20261123/README.md) · [Study 5 notes](learning_notes/fifth_v1.md) · [Report index](reports/README.md)
+
+<details>
+<summary>Earlier baselines and ablations (model letters are local to each study)</summary>
+
+### Four Seed42 baselines
 
 CNN uses local convolution, GRU uses gated state, Transformer uses self-attention and positional encoding, and Mamba uses a selective state-space block.
 
@@ -21,7 +71,7 @@ CNN uses local convolution, GRU uses gated state, Transformer uses self-attentio
 
 All four runs use the same official test set. GRU has the highest Macro-F1 among these runs. One seed does not establish a general architecture ranking, and training times across CPU and GPU lack a common hardware basis. [Per-run configurations and evidence](docs/experiment_registry.md)
 
-## Three-seed CNN ablation
+### Three-seed CNN ablation
 
 Macro-F1 is reported as a percentage. The residual MLP and SE add the same number of parameters.
 
@@ -33,7 +83,7 @@ Macro-F1 is reported as a percentage. The residual MLP and SE add the same numbe
 
 SE averages **+0.6575 pp** over the original CNN and improves only on Seed43. It averages **−0.0286 pp** relative to the parameter-matched residual MLP. These runs provide insufficient evidence of a stable independent gain. [Paired results and sample standard deviations](docs/experiment_registry.md#cnn-三种子消融)
 
-## GRU Task03 GPU three-seed results
+### GRU Task03 GPU three-seed results
 
 | Seed | Accuracy | Macro-F1 | Loss |
 | --- | --- | --- | --- |
@@ -44,35 +94,8 @@ SE averages **+0.6575 pp** over the original CNN and improves only on Seed43. It
 
 These are separate RTX 3090 runs. The historical CPU GRU Seed42 remains a separate record; both hardware and software differ. All three seeds share the same participant split and reflect training variability on that split. Sitting has the lowest F1 across all three seeds. [Task03 per-class results](reports/gru_multiseed_task03_20261123/comparison.md)
 
-## Navigation and reproduction
+</details>
 
-```sh
-git clone https://github.com/wzhikun-helper/SequenceModel-HAR-Lab.git
-cd SequenceModel-HAR-Lab
-python -B scripts/check_public_docs.py
-python -I -S -B -m unittest discover -s tests -v
-```
+[Documentation](docs/README.md) · [Script index](scripts/README.md) · [Study 5 archive](reports/fifth_v1/README.md) · [Project skill](.agents/skills/uci-har-experiment-workflow/SKILL.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-The clone checks out the repository's default branch. PR reviewers can find the organization branch in the [release checklist](reports/repository_organization_20261123/final_release_checklist.md). Lightweight CI runs documentation checks, 25 standard-library unit tests, and static checks. A separate job runs eight synthetic Task03 reporting tests under `python -O`. The 34 PyTorch tests run locally.
-
-For data reproduction, run `python -m pip install -r requirements-data.txt` in an isolated environment. Follow the official download and processing commands in the [Day 01 guide](docs/reproducing_day01.md). Raw files go to `data/raw/<Run>` and standardized artifacts to `data/processed/<Artifacts>`. See [CPU dependencies](requirements-cnn.txt), [training and reporting entry points](scripts/README.md), and the CUDA environments for [Task03](docs/gru_task03_protocol.md) and [Mamba](experiments/mamba_baseline_d_seed42_20261122/docs/environment.md).
-
-| Location | Contents |
-| --- | --- |
-| [docs/](docs/README.md) | Data protocol, environments, reproduction, experiment registry |
-| [src/](src/har_lab) · [scripts/](scripts/README.md) · [configs/](configs/gru_task03) | Models, entry points, versioned configuration |
-| [reports/](reports/README.md) · [experiments/](experiments/mamba_baseline_d_seed42_20261122/README.md) | Public records, independent metric checks, figures, Mamba |
-| [Learning records](learning_notes/fourth_plan_final_archive.md) · [Project skill](.agents/skills/uci-har-experiment-workflow/SKILL.md) | Teaching assessment and workflow |
-| [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) | Run registration and artifact protection |
-
-## Evidence levels and next research steps
-
-**PASS** applies to the scope actually verified. **PARTIAL** indicates missing originals. Of the 60 Task03 manifest entries, 18 public files can be rechecked and 42 rely on historical server verification. The teacher's overall 48/48 assessment is recorded, with item-level transcript coverage marked PARTIAL. [Final report and all 48 questions](reports/fourth_plan_final_archive_20261123/README.md)
-
-Future work covers additional participant splits and training seeds, participant-level sitting/standing error analysis, and runtime measurement in a shared environment. [Project status and evidence gaps](PROGRESS.md)
-
-Dataset reference: [Human Activity Recognition Using Smartphones · DOI 10.24432/C54S4K](https://doi.org/10.24432/C54S4K).
-
-## Fifth-study multi-view experiment
-
-Standardized time series and STFT log magnitudes from each inertial window form two views. Six trainable structures use seeds 42, 43, and 44, giving 18 training runs. Three decision-fusion results average the probabilities of the matching single-branch checkpoints. Test Macro-F1 is 98.154 ± 0.302% for decision fusion and 97.322 ± 0.603% for feature concatenation, reported as mean ± sample standard deviation. Cross-attention is 0.592 percentage points below concatenation on average. All seeds share a participant split, and the official test set has been used in earlier project studies. The archive provides a 16-page Chinese report, per-run aggregates, 15 chart sets, an exact-byte manifest, and public verification commands. [Report and reproduction](reports/fifth_v1/README.md) · [Learning record](learning_notes/fifth_v1.md)
+Dataset: [Human Activity Recognition Using Smartphones · UCI · CC BY 4.0](https://doi.org/10.24432/C54S4K).

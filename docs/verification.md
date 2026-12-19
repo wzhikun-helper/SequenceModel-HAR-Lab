@@ -1,6 +1,32 @@
-# 两层验证：轻量CI与真实数据复现
+# 核验范围与环境
 
-这两种结果独立记录。CI通过不代表重新下载、处理或完整验证了UCI HAR数据。
+## 第五次学习：公开文件与统计
+
+按[首页命令](../README.md#三分钟快速复核)克隆 `experiment/fifth-har-v1`。在仓库根目录执行以下两条命令，只使用 Python 标准库，无需安装依赖或提供 `data/`、`outputs/`。
+
+```sh
+python -I -S -B -X utf8 scripts/verify_fifth.py
+python -I -S -B -X utf8 reports/fifth_delivery/verify.py
+```
+
+[第五次公开核验工作流](../.github/workflows/fifth-public.yml)在向实验分支或 `main` 推送时以及 PR 检查时运行。工作流进入默认分支后，还可手动触发。两个作业独立检出，使用只读权限、Python 3.11 和禁用第三方包的模式，结束时检查工作树。
+
+| 成功标记 | 核验对象 | 不包含 |
+| --- | --- | --- |
+| `PUBLIC_PASS` | [60 项清单](../reports/fifth_v1/SHA256SUMS)、21 组结果、439 条历史、126 行逐类数据、14 组配对比较和 15 组图 | 原始窗口、缓存、权重、逐样本推理 |
+| `DELIVERY_PASS` | [30 项清单](../reports/fifth_delivery/SHA256SUMS)、53 行数值、八题、五对样本图、既有排版和 Skill 核查记录 | 重编译 PDF、重新渲染、判断学生掌握程度或确认严格复现 |
+
+公开核验成功不代表讲义结构复现通过。差异以[讲义清单](../reports/fifth_delivery/CHECKLIST.md)为准。只有在可信本机原件环境中才可使用 `scripts/verify_fifth.py --local`，不可对不可信的检查点执行该命令。
+
+### 依赖边界
+
+- 第五次两个公开作业与标准库契约测试均不使用 PyTorch。文档检查还需要 Git 和完整工作树。
+- 本机合成测试与原件核验使用 Windows、Python 3.9.13、CPU PyTorch 2.0.1+cpu、NumPy 1.24.4、Matplotlib 3.7.5、Pillow 9.5.0、pandas 2.0.3、PyYAML 6.0.2。参见 [CPU 快照](../requirements-cnn.txt)与[数据依赖快照](../requirements-data.txt)。两份历史清单不是完整锁文件，均未列 pandas 和 PyYAML；这些版本描述本次验收环境，不改写训练时的依赖记录。
+- 下文 `tests_torch` 全套测试使用合成输入，另含 Task03 报告测试。单独运行 Task03 报告作业不需要 PyTorch。
+
+## 历史检查：轻量 CI 与真实数据复现
+
+CI 通过不代表重新下载、处理或完整验证了 UCI HAR 数据。
 
 | 验证层 | 实际执行内容 | 不覆盖的范围 |
 | --- | --- | --- |

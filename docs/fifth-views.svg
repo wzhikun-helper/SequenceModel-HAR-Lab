@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="444" viewBox="0 0 960 444" role="img" aria-labelledby="title description">
+  <title id="title">One UCI HAR window, two representations, seven comparisons</title>
+  <desc id="description">A standardized window feeds a temporal CNN and a log STFT CNN. Each encoder has its own single-view baseline. Four separate models learn feature fusion. D averages class probabilities from frozen same-seed R and I checkpoints.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#52687d" d="M0 1 10 5 0 9Z"/></marker>
+    <style>
+      text{font:18px 'Segoe UI',Arial,sans-serif;text-anchor:middle;fill:#18334c}
+      .label{font-size:21px;font-weight:700}.small{font-size:16px}.raw{fill:#075f62}.stft{fill:#374590}
+      .line{stroke:#52687d;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="444" rx="14" fill="#f7f9fc"/>
+  <rect x="270" y="14" width="420" height="48" rx="10" fill="#18334c"/>
+  <text x="480" y="45" class="label" style="fill:#fff">One standardized window · 128 × 9</text>
+  <path class="line" d="M480 62V77H248V94"/><path class="line" d="M480 62V77H712V94"/>
+  <rect x="30" y="96" width="436" height="86" rx="10" fill="#daf2ee" stroke="#6aafa8"/>
+  <text class="label raw" x="248" y="128">Raw · 128 × 9</text>
+  <text class="raw" x="248" y="158">1D CNN → 128 × 32</text>
+  <rect x="494" y="96" width="436" height="86" rx="10" fill="#e8eaff" stroke="#959fda"/>
+  <text class="label stft" x="712" y="128">Log STFT · 9 × 17 × 17</text>
+  <text class="stft" x="712" y="158">2D CNN → 128 × 4 × 4</text>
+  <path class="line" d="M137 182V224"/><path class="line" d="M823 182V224"/>
+  <path class="line" d="M350 182V224"/><path class="line" d="M610 182V224"/>
+  <rect x="30" y="226" width="214" height="92" rx="10" fill="#fff" stroke="#6aafa8"/>
+  <text x="137" y="259" class="label raw">R · Raw only</text><text x="137" y="290">Pool → classifier</text>
+  <rect x="716" y="226" width="214" height="92" rx="10" fill="#fff" stroke="#959fda"/>
+  <text x="823" y="259" class="label stft">I · STFT only</text><text x="823" y="290">Pool → classifier</text>
+  <rect x="262" y="226" width="436" height="124" rx="10" fill="#fff" stroke="#97abbe"/>
+  <text x="480" y="256" class="label">Feature fusion · four alternatives</text>
+  <text x="480" y="285">C · concatenate    /    Gpost · pool then gate</text>
+  <text x="480" y="311">Gpre · gate then pool    /    X · cross-attend</text>
+  <text x="480" y="336" class="small">Joint training within each model</text>
+  <path class="line" d="M137 318V334M137 364V394H217"/><path class="line" d="M823 318V334M823 364V394H743"/>
+  <text x="137" y="354" class="small raw" style="paint-order:stroke;stroke:#f7f9fc;stroke-width:7px">R probabilities</text><text x="823" y="354" class="small stft" style="paint-order:stroke;stroke:#f7f9fc;stroke-width:7px">I probabilities</text>
+  <rect x="219" y="368" width="522" height="58" rx="10" fill="#fff0d0" stroke="#c39038"/>
+  <text x="480" y="392" class="label">D · average class probabilities</text>
+  <text x="480" y="414" class="small">Frozen R and I from the same seed · no new training</text>
+</svg>
