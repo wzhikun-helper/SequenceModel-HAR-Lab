@@ -20,3 +20,6 @@ scripts/lesson06_stft/* -text whitespace=cr-at-eol
 scripts/verify_lesson06_dataloader.py -text whitespace=cr-at-eol
 tests_torch/test_paired_data.py -text whitespace=cr-at-eol
 reports/lesson06* -text whitespace=cr-at-eol
+
+# Keep archived predictions in Git history, not in downloadable source archives.
+reports/**/test_predictions.csv export-ignore
