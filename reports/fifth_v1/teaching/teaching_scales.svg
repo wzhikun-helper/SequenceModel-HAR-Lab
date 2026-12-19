@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 782 448" width="782" height="448">
+<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+<rect width="100%" height="100%" fill="#FFFFFF" rx="12"/>
+<text x="48" y="42" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="20" font-weight="700" fill="#0F172A">时间片段、时间尺度与融合阶段</text>
+<text x="48" y="64" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="12.5" fill="#64748B">教学示意，概念示例并非本次新增实验</text>
+<path d="M 214 119 C 259 119, 259 128, 304 128" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M 214 119 C 259 119, 259 238, 304 238" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M 214 119 C 259 119, 259 348, 304 348" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M 456 128 C 511 128, 511 119, 566 119" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M 476 238 C 521 238, 521 119, 566 119" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M 456 348 C 511 348, 511 119, 566 119" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="64" y="92" width="150" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="139" y="124" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#78350F">同一时间窗</text>
+<rect x="306" y="92" width="150" height="72" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+<text x="381" y="123" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">时间片段</text>
+<text x="381" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="11" fill="#475569">前半段 / 后半段</text>
+<rect x="306" y="202" width="170" height="72" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+<text x="391" y="233" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">时间尺度</text>
+<text x="391" y="252" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="11" fill="#475569">卷积核宽 3 / 5 / 7</text>
+<rect x="306" y="312" width="150" height="72" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+<text x="381" y="343" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">融合阶段</text>
+<text x="381" y="362" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="11" fill="#475569">输入、特征或预测</text>
+<rect x="568" y="92" width="150" height="54" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="643" y="124" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#312E81">合并或比较</text>
+</svg>

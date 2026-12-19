@@ -1,0 +1,101 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\newif\ifphone
+\ifdefined\NarrowView\phonetrue\fi
+\ifphone
+\usepackage[paperwidth=103mm,paperheight=222mm,left=6mm,right=6mm,top=10mm,bottom=13mm,footskip=8mm]{geometry}
+\else
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=19mm,footskip=10mm]{geometry}
+\fi
+\usepackage{amsmath,graphicx,booktabs,array,tabularx,xcolor,hyperref}
+\setCJKmainfont[Path=C:/Windows/Fonts/,FontIndex=0,AutoFakeBold=2]{simsun.ttc}
+\setCJKsansfont[Path=C:/Windows/Fonts/,AutoFakeBold=1.6]{simhei.ttf}
+\setCJKmonofont[Path=C:/Windows/Fonts/,FontIndex=0]{simsun.ttc}
+\definecolor{ink}{HTML}{14334C}\definecolor{sea}{HTML}{00635C}\definecolor{rust}{HTML}{953D1D}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={同一窗口，两种视图：UCI HAR 融合实验与讲义对照},pdfauthor={SequenceModel-HAR-Lab},bookmarksopen=true}
+\pagestyle{plain}\setlength{\parindent}{0pt}\setlength{\parskip}{.35em}\raggedbottom
+\setlength{\tabcolsep}{\ifphone 2.3pt\else 5pt\fi}\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{2em}
+\newcommand{\partpage}[2]{\clearpage\pdfbookmark[1]{#2}{part#1}\noindent{\color{sea}\sffamily HAR\enspace /\enspace #1}\par\noindent{\color{ink}\sffamily\bfseries\ifphone\large\else\LARGE\fi #2}\par{\color{sea}\hrule height .8pt}\vspace{.35em}}
+\newcommand{\sub}[1]{\par\medskip\noindent{\color{sea}\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\warn}[1]{{\color{rust}\bfseries #1}}
+\newcommand{\mobbreak}{\ifphone\clearpage\fi}
+\newcommand{\panel}[3]{\par\noindent\begin{minipage}{\linewidth}\sub{#2}\noindent\ifphone\includegraphics[width=\linewidth]{views/#1_raw.pdf}\par\noindent\includegraphics[width=\linewidth]{views/#1_stft.pdf}\else\includegraphics[width=.493\linewidth]{views/#1_raw.pdf}\hfill\includegraphics[width=.493\linewidth]{views/#1_stft.pdf}\fi\par #3\end{minipage}\par}
+\newcommand{\tbl}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\ifphone\fontsize{9.6}{12}\selectfont\fi\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\bottomrule\end{tabular*}\end{minipage}\par\smallskip}
+\newcommand{\compare}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\sub{#1}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}>{\raggedright\arraybackslash}X@{}}\toprule 讲义方案 & 实际实施 \\ \midrule #2 & #3 \\ \bottomrule\end{tabularx}\end{minipage}\par}
+\newcommand{\question}[2]{\par\medskip\noindent{\color{sea}\sffamily\bfseries 第 #1 题\quad #2}\par\nopagebreak}
+\begin{document}\color{ink}\raggedright
+\pdfbookmark[1]{研究目标与主要发现}{opening}
+{\sffamily\color{sea} SEQUENCE MODEL\quad /\quad HAR LAB}\par\medskip
+{\sffamily\bfseries\ifphone\LARGE\else\Huge\fi 同一窗口，两种视图}\par
+{\sffamily\ifphone\large\else\LARGE\fi UCI HAR 融合实验与讲义对照}\par
+第五次学习\quad 原始时序与短时傅里叶变换\par
+{\color{sea}\hrule height 1.2pt}\medskip
+\sub{在这批窗口上，简单融合已是很强的参照}
+三个种子中，概率平均 D 的测试 Macro-F1 均高于特征拼接 C，平均高 0.832 个百分点；跨注意力 X 三次均低于 C，平均低 0.592 个百分点。验证集上 D 反而比 C 低 1.220 个百分点。不能事后按测试集排名选模型。
+\input{overview.tex}
+单位为百分比。验证、测试均为六类 Macro-F1；末列为测试 F1 的种子间样本标准差，非置信区间。G后与 G前分别对应代码 Gpost、Gpre。
+\mobbreak
+\sub{从第四次学习接续的问题}
+上轮四种实现中，GRU 的单次测试 Macro-F1 为 91.9444\%。SE 消融的平均增益来自一个种子，普通等参模块的均值也相近。因此这次先比较两个单分支，再问：拼接或独立决策能否纠错？增加门控和位置交互后，收益是否抵得上成本？
+\sub{本报告的范围}
+\warn{七组比较已完成，固定结构并未严格复现。}主结果取自归档提交 \texttt{3951d67}，对应实际配置 \texttt{fifth\_v1}，不代表讲义指定结构的成绩。未找到说明为何改动结构的同期依据，不从分数倒推理由。本次只复核已有记录并重绘样本，不重训或新增测试前向。
+\sub{阅读路线}
+第 01、02 节核对方案；03 看训练窗口；04--06 查协议和七行结果；07--08 逐窗核对坐站误判；09--12 对应讲义第十章八题；13 记录权重、Skill 与待确认项。两种版式使用相同内容，章节号一致。
+\partpage{01}{输入与编码器：同一来源，不同实现}
+本页依据讲义第 5.1--5.3 节和项目实际配置。形状省略批量轴 $B$；时频图按通道、频率、帧排列。上轮 CNN 的层细节来自项目历史模型。
+\compare{表 1A\quad STFT 的窗口与幅值}{FFT 点数与窗长均为 16，步长 4，Hann 窗。不开中心填充，窗外不补零。取单边幅值 $a$，计算 $\log(1+a)$。}{FFT 点数与窗长均为 32，步长 8，周期 Hann 窗。中心对齐，边界反射。单边、无归一化，计算 $\ln(a+10^{-6})$。}
+\compare{表 1B\quad 频率与时间网格}{每路 9 个非负频点、29 帧；间隔 3.125 Hz、0.08 秒。单窗 $9\times9\times29$。}{每路 17 个非负频点、17 帧；间隔 1.5625 Hz、0.16 秒。单窗 $9\times17\times17$。}
+讲义的帧数为 $(128-16)/4+1=29$。实际两端各反射 16 点，帧数为 $(128+32-32)/8+1=17$。两种对数在小幅值处行为不同，不能只靠重排维度互换。
+\mobbreak
+\compare{表 1C\quad Raw Encoder}{复用上轮 CNN。历史 A 由两层核宽 3 的卷积构成，通道 $9\to64\to128$，首层后池化一次，保留 64 个时间位置。}{本轮 R 从头训练。三层核宽 7、5、3，通道 $9\to64\to128\to128$。前两层后各做一次二倍最大池化，保留 32 个位置。}
+\compare{表 1D\quad STFT Encoder}{两层 $3\times3$ 填充卷积，通道 $9\to64\to128$，各接 ReLU。第二层后只沿时间池化 $(1,2)$，得到 $128\times9\times14$，共 126 个位置。}{三层 $3\times3$ 填充卷积，通道 $9\to32\to64\to128$。前两层后各做一次 $2\times2$ 最大池化，网格边长 $17\to8\to4$，得到 $128\times4\times4$，共 16 个位置。}
+两路实际卷积都不带偏置，每层后接批归一化和 ReLU。历史 A 的 27,270 个参数与本轮 R 的 95,558 个不同。不能把上轮 A 的成绩当作本轮 R，也不能单独把差值归于 STFT。
+\partpage{02}{门控和跨注意力究竟接在哪里}
+\compare{表 2A\quad G后与 G前（讲义 6.4）}{G后先汇聚两路。G前保留 64 个序列位置，各与同一个时频全局向量 $v$ 门控，最后平均 64 个结果。时频侧仍是全局信息。}{G后也先汇聚。G前把 Raw 的 32 个位置自适应平均为 4 段，将时频特征沿频率平均为 4 列。对应段与列分别经共享门控，再平均四个结果。}
+实际门控不是把一个图像向量复制四次。它同时改变了时频侧的局部性。第 $j$ 段与第 $j$ 列大小匹配，不代表两个感受野在物理时间上精确对齐。
+\sub{门控运算与分类头}
+\[g=\sigma(W[s;v]+b)\]
+\[h=g\odot s+(1-g)\odot v\]
+$s,v$ 各 128 维，门值也有 128 维。G后用窗口向量算一次；G前对四对向量使用同一组参数。最终都将 128 维向量线性映射为六类得分。
+\mobbreak
+\compare{表 2B\quad X（讲义 6.5）}{Raw 提供 64 个查询，STFT 提供 126 个键和值。四头注意力后做残差、层归一化，再平均 64 个位置，以 128 维向量分类。}{Raw 提供 32 个查询，STFT 提供 16 个键和值。四头注意力、残差与层归一化后，序列均值再拼接时频均值，分类头输入为 256 维。}
+\sub{实际信息路线}
+R、I：各自编码，沿本路位置求均值，接六分类头。C：两个均值拼接，联合训练。D：两路独立分类，对同类概率取平均。G 前后：在特征层加权。X：保留位置查询，同时给分类头一条时频均值直达路径。
+\sub{怎样解释对照}
+G前与 G后比较的是两条完整计算路径；X 与 C 除交互方式外，投影、归一化、残差和参数量也在变。没有严格按讲义结构运行的平行组，不能把差异解释为改变某一个算子的因果效应。
+\partpage{03}{训练集中的步行与坐姿}
+从最终训练集按保存顺序，分别取第一条步行和坐姿记录。两图都显示身体加速度 X 轴（\texttt{body\_acc\_x}），同一行读取标准化时域信号和缓存频谱，模型实际使用全部九个通道。
+\panel{train_001397}{训练 A\quad train:001397\quad 步行}{受试者 7，官方标签 1（WALKING），训练集零基索引 81。该通道在此窗的标准差约为 0.591。}
+\mobbreak
+\panel{train_001344}{训练 B\quad train:001344\quad 坐}{受试者 7，官方标签 4（SITTING），训练集零基索引 28。同一通道在此窗的标准差约为 0.138。}
+\sub{如何读图}
+时域横轴为秒，纵轴为训练集标准化后的数值；各窗纵轴范围不同，不能直接按曲线高度比较。时频图横轴为帧中心秒数，纵轴为频率（Hz）；色标为对数幅值，所有图共用 $[-11,3]$。最后一帧中心为 2.56 秒，来自中心填充，最后实测点仍在 2.54 秒。热图只用于读图，模型读取数值，不读取颜色。
+讲义图 9 的受试者 1 属于本项目验证集，未把该示例当成训练样本。
+\partpage{04}{数据、训练与选模}
+\sub{沿用固定的人员划分}
+\tbl{lrrr}{集合 & 人数 & 窗口数 & 读取顺序\\\midrule 训练 & 17 & 6037 & 打乱\\验证 & 4 & 1315 & 固定\\官方测试 & 9 & 2947 & 固定\\}
+训练与验证来自官方训练集，验证受试者为 1、3、5、6。三组人员互斥。每窗 128 点，50 Hz，九路为身体加速度、身体角速度与总加速度各三个方向。仅用训练集拟合每通道均值和标准差，三个集合复用同一变换。
+输入保留原始行号、受试者和官方标签 1--6；损失与预测使用 0--5。Dataset 从同一索引读取视图、标签和 ID。加载器保留尾批，不因 Shuffle 生成新样本。
+\sub{六种训练结构，七行比较}
+讲义建议先做种子 42，必要时再扩展固定对照。实际冻结配置对 R、I、C、G后、G前、X 全部使用 42、43、44，共 18 次独立训练；D 复用同种子 R、I，得到三组派生评价。不把 21 组测试称为 21 次训练。
+\mobbreak
+\sub{训练规则与设备}
+Windows，AMD Ryzen 7 5800H，CPU 六线程，PyTorch 2.0.1、Python 3.9.13。相同种子先构造两个公共编码器，再构造融合层；加载器独立生成器控制顺序。训练批量 64，交叉熵，Adam 学习率 $10^{-3}$，无权重衰减。最多 30 轮，连续 8 轮不改善则停止。
+以验证 Macro-F1 最大为先，同分取较低的验证损失，再同分保留早轮。锁定 18 份最佳选择后，按固定顺序评价官方测试集。该测试集在以往研究中已用过。
+\sub{第 24 轮为何少一条控制台记录}
+G前种子 42 的第 24 轮检查点写入后，状态写入中断。恢复从该检查点继续，第 25--30 轮正常结束。共 439 条历史、438 条控制台轮次输出；少的一条由保存状态核对，未补造日志。
+\sub{计时口径}
+训练秒数包含每轮训练和验证，不含检查点落盘。推理毫秒是五个验证批预热后，全部 2947 个测试窗口前向及 Softmax 的总计，不含读盘与评分。不是每个窗口的延迟。
+\begingroup
+\ifphone\renewcommand{\arraystretch}{1.13}\else
+\renewcommand{\arraystretch}{1.04}\setlength{\parskip}{2pt}
+\renewcommand{\sub}[1]{\par\smallskip\noindent{\color{sea}\sffamily\bfseries #1}\par\nopagebreak}
+\small
+\fi
+\input{results.tex}
+\endgroup
+\input{cases.tex}
+\input{answers.tex}
+\input{audit.tex}
+\end{document}

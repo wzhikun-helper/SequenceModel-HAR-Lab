@@ -1,6 +1,46 @@
 # 实验注册表
 
-本表登记已归档的 15 个独立训练运行。结果以所链接的原始 `test_metrics.json` 为准。四个 Seed42 基线与 CNN 九组消融合并时共用 A42。Task03 GPU Seed42 和历史 CPU GRU B 分别计入。公开归档核对与私有原件覆盖分别记录，项目当前验收状态见 [PROGRESS](../PROGRESS.md)。
+本表登记历史 15 个独立训练运行，并在第五次学习节追加 18 次训练和三组决策融合，共 33 个独立训练运行及三组派生融合结果。历史运行结果以所链接的原始 `test_metrics.json` 为准。四个 Seed42 基线与 CNN 九组消融合并时共用 A42。Task03 GPU Seed42 和历史 CPU GRU B 分别计入。公开归档核对与私有原件覆盖分别记录，项目当前验收状态见 [PROGRESS](../PROGRESS.md)。
+
+## 第五次学习多视图实验
+
+本节登记 18 次独立训练和三组复用单分支权重的决策融合。配置与流程图冻结于 `eaaeb86`，训练身份由配置、模型和训练源码 SHA-256 关联。公开指标、检查点指纹与历史位于同源表中，本机原件通过 `scripts/verify_fifth.py --local` 核对。公开字节与统计通过 `scripts/verify_fifth.py` 核对。[完整归档与环境](../reports/fifth_v1/README.md) · [配置](../configs/fifth_v1.json) · [运行与权重指纹](../reports/fifth_v1/tables/runs.csv) · [历史](../reports/fifth_v1/tables/history.csv) · [分析检查](../reports/fifth_v1/tables/checks.json)
+
+| 模型 | Seed | Run ID | 验证 Macro-F1（%） | 测试 Macro-F1（%） | 部署参数量 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| R | 42 | `R_seed42` | 96.703 | 93.955 | 95,558 |
+| I | 42 | `I_seed42` | 91.211 | 94.183 | 95,974 |
+| C | 42 | `C_seed42` | 97.731 | 97.382 | 191,526 |
+| D | 42 | `D_seed42` | 96.126 | 98.313 | 191,532 |
+| Gpost | 42 | `Gpost_seed42` | 97.957 | 97.293 | 223,654 |
+| Gpre | 42 | `Gpre_seed42` | 97.391 | 97.166 | 223,654 |
+| X | 42 | `X_seed42` | 97.719 | 96.979 | 257,830 |
+| R | 43 | `R_seed43` | 96.481 | 94.335 | 95,558 |
+| I | 43 | `I_seed43` | 91.868 | 94.983 | 95,974 |
+| C | 43 | `C_seed43` | 97.402 | 97.894 | 191,526 |
+| D | 43 | `D_seed43` | 96.549 | 98.344 | 191,532 |
+| Gpost | 43 | `Gpost_seed43` | 96.567 | 97.558 | 223,654 |
+| Gpre | 43 | `Gpre_seed43` | 97.720 | 96.663 | 223,654 |
+| X | 43 | `X_seed43` | 97.301 | 96.528 | 257,830 |
+| R | 44 | `R_seed44` | 96.728 | 94.282 | 95,558 |
+| I | 44 | `I_seed44` | 89.857 | 95.054 | 95,974 |
+| C | 44 | `C_seed44` | 96.711 | 96.692 | 191,526 |
+| D | 44 | `D_seed44` | 95.509 | 97.806 | 191,532 |
+| Gpost | 44 | `Gpost_seed44` | 96.918 | 96.797 | 223,654 |
+| Gpre | 44 | `Gpre_seed44` | 97.089 | 98.110 | 223,654 |
+| X | 44 | `X_seed44` | 97.124 | 96.684 | 257,830 |
+
+Run ID 对应本地 `outputs/fifth_v1/formal/<Run ID>`。R、I、C、Gpost、Gpre、X 各含 Best/Last 权重，D 关联同种子 R/I 的 Best。指标、历史和清单的公开核验与本机逐预测核验均由归档入口提供。
+
+### 第五次学习讲义核对（沿用上述 Run ID）
+
+[交付版](../reports/fifth_delivery/README.md)沿用 `3951d67` 全部结果，没有新增训练、选模或测试。讲义要求的 STFT 为 `9×9×29`，实际为 `9×17×17`；两侧编码器、Gpre 的局部配对与 X 的分类路径也存在差异。严格复现记为 **PARTIAL**。[要求与证据对照](../reports/fifth_delivery/CHECKLIST.md) · [七组结果和案例](../reports/fifth_delivery/report.pdf)
+
+### 提交与核验范围
+
+- `eaaeb86` 冻结配置与流程图；`3951d67` 归档实验；`9a041ffd` 增补[讲义桌面版](../reports/fifth_delivery/report.pdf)和[手机阅读版](../reports/fifth_delivery/mobile.pdf)。本轮整理沿用以上 21 个 Run ID，不按报告版本重复计数。
+- 以验证 Macro-F1 选模。三种子共用同一受试者划分，官方测试集已有历史使用记录。[配对差值](../reports/fifth_v1/tables/paired.csv)描述固定划分的结果，不用于反选模型。
+- [公开检查](verification.md)分别核验[实验清单](../reports/fifth_v1/SHA256SUMS)和[讲义交付清单](../reports/fifth_delivery/SHA256SUMS)。模型权重、缓存和逐样本预测只在本机复核。教学状态与下一版建议见[项目进度](../PROGRESS.md)。
 
 ## 四模型 Seed42
 

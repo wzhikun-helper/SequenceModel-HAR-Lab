@@ -1,0 +1,18 @@
+{
+  "version": "fifth_v1", "order": ["R", "I", "C", "Gpost", "Gpre", "X", "D"], "seeds": [42,43,44],
+  "data": "data/processed/day01_data_20261026_run02_stft_v1", "manifest_sha256": "5b9dd290a40c21aaa2b0a0d65a5c22b252b18adc749299f1bd20d89a35d83172",
+  "splits": {"train":6037,"validation":1315,"test":2947}, "input": {"raw":[128,9],"stft":[9,17,17]},
+  "labels": ["WALKING","WALKING_UPSTAIRS","WALKING_DOWNSTAIRS","SITTING","STANDING","LAYING"],
+  "batch_size":64, "num_workers":0, "drop_last":false, "shuffle_train_only":true,
+  "device":"cpu", "threads":6, "optimizer":"Adam", "lr":0.001, "weight_decay":0, "loss":"CrossEntropyLoss", "max_epochs":30, "patience":8,
+  "selection":"maximize validation macro F1 (six classes, zero if undefined), then minimize validation CE; otherwise retain earlier epoch; patience resets only on improvement",
+  "initialization":"seed every run independently. Construct RawEncoder then STFTEncoder from same seed before head; discard unused branches. Dedicated make_loader generator seeded with run seed. No transferred weights except D.",
+  "encoders":"Conv stride 1, same padding, no bias; BN/ReLU after each; pool2 stride2 after first two. Raw 9-64-128-128 k7/5/3; STFT 9-32-64-128 k3. Unpooled [128,32] / [128,4,4].",
+  "models":{"R":"raw GAP linear128","I":"stft GAP linear128","C":"concat GAP linear256","Gpost":"GAP then linear256-128 sigmoid blend linear128","Gpre":"4 bins raw adaptive average, stft mean frequency; same shared gate then average over bins linear128","X":"raw Q, STFT K/V 4 heads 128 dropout0, residual LayerNorm, means concat linear256","D":"frozen best R/I same seed and order, half softmax each, NLL; zero new training"},
+  "params":{"R":95558,"I":95974,"C":191526,"Gpost":223654,"Gpre":223654,"X":257830,"D":191532},
+  "test":"only after locking all 18 selections; one scheduled ordered test pass per result, no retuning. D uses the same paired batch for R/I. Historical test use acknowledged.",
+  "timing":"CPU wall time, epoch=train+validation excluding persistence. Warm 5 validation batches, time forward incl softmax on 47 ordered test batches without loading or scoring. D includes both branches.",
+  "metrics":"sample-weighted loss, accuracy, macro-F1, class P/R/F1, confusion rows=true columns=prediction. Pair by seed, report percentage points and sample SD ddof=1.",
+  "archive":"outputs/fifth_v1/{smoke,formal}/ID: rolling resumable checkpoint, selected state, history, status, predictions and SHA256. No cache, weights, raw logs or row data in Git.",
+  "example":{"seed":42,"test_index":0,"cases":"first in official split order for each correction/error type, starting with seed42"}
+}

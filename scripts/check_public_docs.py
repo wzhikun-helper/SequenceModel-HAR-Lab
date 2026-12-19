@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import struct
 import subprocess
-from statistics import mean
+from statistics import mean, stdev
 from urllib.parse import unquote, urlsplit
 
 from har_contracts import validate_scaler_provenance
@@ -62,6 +62,9 @@ PAGES = [
     'reports/repository_organization_20261123/security_audit.md',
     'reports/repository_organization_20261123/skill_verification.md',
     'reports/repository_organization_20261123/final_release_checklist.md',
+    'reports/fifth_v1/README.md', 'learning_notes/fifth_v1.md',
+    'reports/fifth_delivery/README.md', 'reports/fifth_delivery/CHECKLIST.md',
+    'reports/fifth_delivery/skill_usage.md',
 ]
 SKILL = '.agents/skills/uci-har-experiment-workflow/SKILL.md'
 REGISTRY = 'docs/experiment_registry.md'
@@ -242,11 +245,44 @@ def check_delivery_records(errors):
             require(not public.is_file() and row['本轮可见范围'] == 'PARTIAL',
                     'unavailable server evidence must remain PARTIAL: ' + name, errors)
     require(public_count == 18, 'public evidence scope differs from the release ledger', errors)
-    clone = 'git clone https://github.com/wzhikun-helper/SequenceModel-HAR-Lab.git'
+
+
+def check_fifth_docs(errors):
+    """Check both landing pages and the run registry against the archived CSV."""
+    clone = ('git clone --branch experiment/fifth-har-v1 --single-branch '
+             'https://github.com/wzhikun-helper/SequenceModel-HAR-Lab.git')
+    seeds = ('42', '43', '44')
+    groups = ('R', 'I', 'C', 'D', 'Gpost', 'Gpre', 'X')
+    with (ROOT / 'reports/fifth_v1/tables/runs.csv').open(encoding='utf-8-sig', newline='') as f:
+        records = list(csv.DictReader(f))
+    runs = {(r['model'], r['seed']): r for r in records}
+    if len(records) != 21 or set(runs) != {(m, s) for m in groups for s in seeds}:
+        errors.append('fifth study: expected one result per model and seed')
+        return
+
+    def score(value):
+        return f'{float(value):.3f}'
+
+    registry = [row for row in markdown_rows(ROOT / REGISTRY) if row[0] in groups
+                and len(row) == 6 and row[1] in seeds]
+    expected = [(r['model'], r['seed'], f"`{r['id']}`", score(r['val_f1']),
+                 score(r['test_f1']), f"{int(r['params']):,}") for r in records]
+    require(sorted(registry) == sorted(expected), 'fifth study: registry differs from runs.csv', errors)
+
     for name in ('README.md', 'README.en.md'):
-        commands = [line for line in (ROOT/name).read_text(encoding='utf-8').splitlines()
-                    if line.startswith('git clone ')]
-        require(commands == [clone], f'{name}: expected the default-branch clone command', errors)
+        page = ROOT / name
+        lines = page.read_text(encoding='utf-8').splitlines()
+        commands = [line for line in lines if line.startswith('git clone ')]
+        require(commands == [clone], f'{name}: clone the fifth-study branch explicitly', errors)
+        rows = markdown_rows(page)
+        for model in groups:
+            by_seed = [runs[model, seed] for seed in seeds]
+            test = [float(r['test_f1']) for r in by_seed]
+            val = mean(float(r['val_f1']) for r in by_seed)
+            stats = f'{mean(test):.3f} ± {stdev(test):.3f}'
+            values = (*map(score, test), stats, score(val))
+            matches = [row[2:] for row in rows if row[0] == model]
+            require(matches == [values], f'{name}: incorrect or missing fifth-study row for {model}', errors)
 
 
 def main():
@@ -287,6 +323,7 @@ def main():
     check_registry(errors)
     check_task03_report_guards(errors)
     check_delivery_records(errors)
+    check_fifth_docs(errors)
 
     meta = json.loads((ROOT / 'docs/day01/split_metadata.json').read_text(encoding='utf-8'))
     scaler = json.loads((ROOT / 'docs/day01/standardization_train_only.json').read_text(encoding='utf-8'))

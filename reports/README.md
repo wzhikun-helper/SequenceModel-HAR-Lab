@@ -2,6 +2,17 @@
 
 按实验类别查找原始运行档案、后续复核和派生产物。最新验收状态见 [PROGRESS](../PROGRESS.md)；每个运行的完整性、配置和 Checkpoint 记录见 [实验注册表](../docs/experiment_registry.md)。
 
+## 第五次学习多视图实验
+
+[桌面报告 · 14 页](fifth_delivery/report.pdf) · [手机阅读版 · 28 页](fifth_delivery/mobile.pdf) · [讲义完成清单](fifth_delivery/CHECKLIST.md) · [实验原版 · 16 页](fifth_v1/report.pdf)
+
+- **核对讲义**：先读第 01–02 节。原实验与讲义的 STFT、两侧编码器、Gpre 和 X 存在差异，严格复现仍为 **PARTIAL**。双版共享[正文源码](fifth_delivery/report.tex)，不新增实验。
+- **查结果与案例**：第 05–06 节对应[21 组结果](fifth_v1/tables/runs.csv)和[14 组配对比较](fifth_v1/tables/paired.csv)；第 07–08 节对应[双向错分](fifth_v1/tables/confusions.csv)和[纠错与引错](fifth_v1/tables/events.csv)。
+- **查学习证据**：第 09–12 节收录[讲义八题](fifth_delivery/answers.tex)。[学生学习记录](../learning_notes/fifth_v1.md)与[交付阶段 Skill 实录](fifth_delivery/skill_usage.md)分别保存，后者不替代训练当天的对话。
+- **公开复核**：[实验说明](fifth_v1/README.md)与[60 项清单](fifth_v1/SHA256SUMS) · [双版说明](fifth_delivery/README.md)与[30 项清单](fifth_delivery/SHA256SUMS) · [核验命令及依赖](../docs/verification.md)。
+
+## 历史实验与课程档案
+
 | 类别 | 原始归档或执行依据 | 复核和派生成果 |
 | --- | --- | --- |
 | 数据获取与审计 | [来源](day01_data_20261026_run02/download_provenance.json) · [最终审计 audit02](day01_data_20261026_run02/day01_data_audit.md) | [逐值独立复核](day01_data_20261026_run02/independent_verification.json) · [真实信号图](../docs/day01/README.md) |

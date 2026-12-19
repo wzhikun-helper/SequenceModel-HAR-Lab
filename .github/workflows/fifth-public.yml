@@ -1,0 +1,40 @@
+name: Fifth study public checks
+
+on:
+  push:
+    branches: [main, experiment/fifth-har-v1]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: Public experiment results
+            script: scripts/verify_fifth.py
+          - check: Lecture comparison reports
+            script: reports/fifth_delivery/verify.py
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Verify archived files using only the standard library
+        run: python -I -S -B -X utf8 "${{ matrix.script }}"
+      - name: Check for tracked or untracked changes
+        run: |
+          changes=$(git status --porcelain=v1 --untracked-files=all)
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi

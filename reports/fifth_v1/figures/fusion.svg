@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="240.6645pt" viewBox="0 0 684 240.6645" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-18T23:26:32.843152</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.5, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 240.6645 
+L 684 240.6645 
+L 684 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.36 113.38146 
+L 129.96 113.38146 
+Q 136.656 113.38146 136.656 107.0613 
+L 136.656 70.1937 
+Q 136.656 63.87354 129.96 63.87354 
+L 18.36 63.87354 
+Q 11.664 63.87354 11.664 70.1937 
+L 11.664 107.0613 
+Q 11.664 113.38146 18.36 113.38146 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.36 213.45066 
+L 129.96 213.45066 
+Q 136.656 213.45066 136.656 207.1305 
+L 136.656 170.2629 
+Q 136.656 163.94274 129.96 163.94274 
+L 18.36 163.94274 
+Q 11.664 163.94274 11.664 170.2629 
+L 11.664 207.1305 
+Q 11.664 213.45066 18.36 213.45066 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 185.76 160.78266 
+L 314.1 160.78266 
+Q 320.796 160.78266 320.796 154.4625 
+L 320.796 117.5949 
+Q 320.796 111.27474 314.1 111.27474 
+L 185.76 111.27474 
+Q 179.064 111.27474 179.064 117.5949 
+L 179.064 154.4625 
+Q 179.064 160.78266 185.76 160.78266 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 369.9 160.78266 
+L 481.5 160.78266 
+Q 488.196 160.78266 488.196 154.4625 
+L 488.196 117.5949 
+Q 488.196 111.27474 481.5 111.27474 
+L 369.9 111.27474 
+Q 363.204 111.27474 363.204 117.5949 
+L 363.204 154.4625 
+Q 363.204 160.78266 369.9 160.78266 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 531.72 160.78266 
+L 643.32 160.78266 
+Q 650.016 160.78266 650.016 154.4625 
+L 650.016 117.5949 
+Q 650.016 111.27474 643.32 111.27474 
+L 531.72 111.27474 
+Q 525.024 111.27474 525.024 117.5949 
+L 525.024 154.4625 
+Q 525.024 160.78266 531.72 160.78266 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 185.76 71.24706 
+L 314.1 71.24706 
+Q 320.796 71.24706 320.796 64.9269 
+L 320.796 38.5929 
+Q 320.796 32.27274 314.1 32.27274 
+L 185.76 32.27274 
+Q 179.064 32.27274 179.064 38.5929 
+L 179.064 64.9269 
+Q 179.064 71.24706 185.76 71.24706 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 369.9 71.24706 
+L 481.5 71.24706 
+Q 488.196 71.24706 488.196 64.9269 
+L 488.196 38.5929 
+Q 488.196 32.27274 481.5 32.27274 
+L 369.9 32.27274 
+Q 363.204 32.27274 363.204 38.5929 
+L 363.204 64.9269 
+Q 363.204 71.24706 369.9 71.24706 
+z
+" clip-path="url(#p524647bf6e)" style="fill: #e6f3f3; stroke: #1e7180; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="74.16" y="91.106016" transform="rotate(-0 74.16 91.106016)">Raw 特征 128</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="74.16" y="191.175216" transform="rotate(-0 74.16 191.175216)">STFT 特征 128</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="249.93" y="138.507216" transform="rotate(-0 249.93 138.507216)">C 拼接 256</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="425.7" y="138.507216" transform="rotate(-0 425.7 138.507216)">线性头 → 6</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="587.52" y="138.455184" transform="rotate(-0 587.52 138.455184)">Logits</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="249.93" y="54.238416" transform="rotate(-0 249.93 54.238416)">D：两路独立头</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 9px 'Microsoft YaHei'; text-anchor: middle" x="425.7" y="54.238416" transform="rotate(-0 425.7 54.238416)">Softmax 平均</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 137.035811 89.951111 
+Q 157.858728 108.376874 177.844351 126.061733 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 176.174126 121.913198 
+L 177.844351 126.061733 
+L 173.523388 124.908792 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 136.872334 187.203358 
+Q 157.86138 163.677854 178.10611 140.986613 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 173.950792 142.639892 
+L 178.10611 140.986613 
+L 176.935543 145.302835 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 321.682588 136.0287 
+Q 342.000678 136.0287 361.200735 136.0287 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 357.200735 134.0287 
+L 361.200735 136.0287 
+L 357.200735 138.0287 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 489.07782 136.0287 
+Q 506.606801 136.0287 523.017749 136.0287 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 519.017749 134.0287 
+L 523.017749 136.0287 
+L 519.017749 138.0287 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 321.682588 51.7599 
+Q 342.000678 51.7599 361.200735 51.7599 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+    <path d="M 357.200735 49.7599 
+L 361.200735 51.7599 
+L 357.200735 53.7599 
+" style="fill: none; stroke: #314e60; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font: 12px 'Microsoft YaHei'; text-anchor: middle" x="342" y="16.7925" transform="rotate(-0 342 16.7925)">融合位置（教学示意）</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p524647bf6e">
+   <rect x="7.2" y="22.7925" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

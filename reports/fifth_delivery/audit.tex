@@ -1,0 +1,19 @@
+\partpage{13}{复核路径与交付边界}
+\sub{重载用 Best，续训看 Last}
+每次训练的文件保存在项目本地 \path{outputs/fifth_v1/formal/}，以模型和种子组成运行 ID。先对照 \path{runs.csv} 的权重和预测摘要，并核实配置、训练器和模型源码摘要。只加载来源可信的本机检查点。
+
+以 \texttt{C\_seed42} 为例，按 C 和 42 建模，读取 \path{best.pt} 的 \texttt{model} 字段，严格匹配全部参数名和形状，切换到评估模式。与 \path{last.pt} 所存的最佳快照逐项对比，不能把最后一轮直接当最佳轮。D 则加载同种子 R、I 两份 Best 并冻结，无独立训练权重。
+\sub{结果与原件}
+原版 60 项文件和 260 项本地封存文件已校验。核查覆盖 18 对 Best/Last、439 条训练历史、21 组测试与 61,887 条预测。对齐样本 ID、真值、类别顺序后，三组 D 与冻结预测的等权平均精确一致。公开仓库保留汇总、图表及指纹，不发布完整逐样本预测、原始数据和权重。
+\mobbreak
+\sub{讲义、学习与项目工作流}
+原讲义《第五次学习规划(1).html》第 5、6、8、9、10 章用于本轮核对。完整文件摘要、代码入口和问题映射见同目录 \path{CHECKLIST.md}。原讲义和私人路径不随仓库发布。
+
+本次主动读取项目 Skill 并按只读路线复查。\input{codex_status.tex}未找到足以证明训练当日完整输入与输出对应的原件；讲义示例、历史摘要及本次核查都不能替代原件。详见 \path{skill_usage.md}。
+
+科研专题第 17--20 节：学生已确认完成预习，详细笔记待归档。多模态专题第 05、06、07 节：各自观看情况待确认。时间片段 T、延伸课程、独立答辩和第六次研究任务不计入本次强制收尾。
+\sub{资料与入口}
+\href{https://github.com/wzhikun-helper/SequenceModel-HAR-Lab/tree/experiment/fifth-har-v1}{项目实验分支}\quad
+\href{https://github.com/wzhikun-helper/SequenceModel-HAR-Lab/tree/3951d6769a5ddacb1d9f5a201653d5f11830708d/reports/fifth_v1}{冻结实验档案}
+
+数据：Anguita 等，UCI HAR，\href{https://doi.org/10.24432/C54S4K}{DOI 10.24432/C54S4K}，CC BY 4.0。第 03、07、08 节为训练集标准化及 STFT 后重绘。注意力原理：Vaswani 等，\href{https://doi.org/10.48550/arXiv.1706.03762}{Attention Is All You Need}，2017。

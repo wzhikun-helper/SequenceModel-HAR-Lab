@@ -1,0 +1,112 @@
+{
+  "scope": "delivery-only public verification, not original training",
+  "cli": "0.145.0",
+  "answer_sha256": "96ba5a508453f815d82a01303474f125280b9e5ac7aed8360f4cb91bf2e32d4f",
+  "skill_at_base_sha256": "f7815d7d3d6b699e22194b27d74662a5f674c96ee66b6c41b9501e698bf34ff1",
+  "attempts": [
+    {
+      "head": "3951d6769a5ddacb1d9f5a201653d5f11830708d",
+      "utc": "2026-12-19T05:10:17.155655+00:00",
+      "exit": 1,
+      "command": "codex exec --ephemeral --sandbox read-only --json -",
+      "input_sha": "4aad72fd1f0626872ee879648f88ea02d0724a9cb767f1680c8cad9e7207dd68",
+      "log_sha": "cb73bb788b1d5782c3cd976b20d6c565094ed8967465d5cdc908a7a1e1676487",
+      "stderr_sha": "5bff0f476170ce9198033a909fe925ea0fb3254809c691411c97742cb29be1a6",
+      "events": [
+        "thread.started",
+        "item.completed",
+        "turn.started",
+        "error",
+        "turn.failed"
+      ],
+      "error_class": [
+        "model_not_found"
+      ]
+    },
+    {
+      "head": "3951d6769a5ddacb1d9f5a201653d5f11830708d",
+      "utc": "2026-12-19T05:13:16.402491+00:00",
+      "exit": 1,
+      "command": "codex exec --ephemeral --sandbox read-only --json -m gpt-5.4 -",
+      "input_sha": "4aad72fd1f0626872ee879648f88ea02d0724a9cb767f1680c8cad9e7207dd68",
+      "log_sha": "be9a7f6a4f2a7b302343d8b04c86bdea08b9b158ddcb37f917a925ad44dfa5ba",
+      "stderr_sha": "a6da011b9f7d0a95c20bb783c7fd50aa3c1e2c2ff250ec9f4701668dbda37cb6",
+      "events": [
+        "thread.started",
+        "item.completed",
+        "turn.started",
+        "error",
+        "turn.failed"
+      ],
+      "steps": [],
+      "error_class": [
+        "model_not_found"
+      ]
+    },
+    {
+      "head": "3951d6769a5ddacb1d9f5a201653d5f11830708d",
+      "utc": "2026-12-19T05:20:18.753642+00:00",
+      "exit": 0,
+      "command": "codex exec --ephemeral --sandbox read-only --json -m gpt-5.6-luna -",
+      "input_sha": "4aad72fd1f0626872ee879648f88ea02d0724a9cb767f1680c8cad9e7207dd68",
+      "log_sha": "09f674a1c4c9c8eeb493d0ab51f0109a3a824ee847f97a8de9d23be67721a476",
+      "stderr_sha": "b47c5f5769c5404aed013b298af91c75f983a56aec0fed64c400ca48c59a5202",
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "item.started",
+        "item.completed",
+        "item.completed",
+        "item.started",
+        "item.started",
+        "item.started",
+        "item.completed",
+        "item.completed",
+        "item.completed",
+        "item.completed",
+        "item.started",
+        "item.completed",
+        "item.completed",
+        "turn.completed"
+      ],
+      "steps": [
+        {
+          "exit": 0,
+          "docs": [
+            "SKILL.md"
+          ],
+          "public_pass": ""
+        },
+        {
+          "exit": 0,
+          "docs": [
+            "fifth_v1/README.md"
+          ],
+          "public_pass": ""
+        },
+        {
+          "exit": 0,
+          "docs": [
+            "experiment_registry.md"
+          ],
+          "public_pass": ""
+        },
+        {
+          "exit": 0,
+          "docs": [
+            "data_protocol.md"
+          ],
+          "public_pass": ""
+        },
+        {
+          "exit": 0,
+          "docs": [
+            "verify_fifth.py"
+          ],
+          "public_pass": "PUBLIC_PASS: 60 files, 15 chart sets, 21 runs, 439 epochs, 126 class rows, 14 paired comparisons"
+        }
+      ]
+    }
+  ]
+}

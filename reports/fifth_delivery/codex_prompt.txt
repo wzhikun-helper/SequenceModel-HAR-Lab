@@ -1,0 +1,1 @@
+在本项目中仅执行第五次学习交付核查。请先读取 .agents/skills/uci-har-experiment-workflow/SKILL.md，再查阅 docs/data_protocol.md、docs/experiment_registry.md 和 reports/fifth_v1/README.md。只运行一次 python -B -X utf8 scripts/verify_fifth.py，逐字返回该命令的结果，另说明 D 是否重新训练、逐样本预测保存在哪里。禁止修改文件、训练、模型前向、联网、Git 写入及读取私人数据。

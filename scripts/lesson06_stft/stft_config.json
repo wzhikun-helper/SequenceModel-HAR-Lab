@@ -1,0 +1,15 @@
+{
+  "sampling_rate": 50,
+  "n_fft": 32,
+  "win_length": 32,
+  "hop_length": 8,
+  "window": "Hann",
+  "periodic": true,
+  "center": true,
+  "pad_mode": "reflect",
+  "normalized": false,
+  "onesided": true,
+  "return_complex": true,
+  "epsilon": 1e-6,
+  "output": "ln(abs(STFT) + epsilon)"
+}
