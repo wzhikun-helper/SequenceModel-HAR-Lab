@@ -76,3 +76,7 @@ python -I -S -B -m unittest discover -s tests -v
 ## 第五次学习多视图实验
 
 同一惯性窗口的标准化时序与 STFT 表示用于七组模型比较，完成 18 次训练和三组决策融合。测试 Macro-F1 的三种子均值与样本标准差分别为决策融合 98.154 ± 0.302%、特征拼接 97.322 ± 0.603%。跨注意力相对拼接平均低 0.592 个百分点。三个种子共享受试者划分，官方测试集在历史研究中曾使用。[实验报告和复算表](reports/fifth_v1/README.md) · [学习记录](learning_notes/fifth_v1.md)
+
+[讲义对照版 PDF（14 页）](reports/fifth_delivery/report.pdf) · [手机阅读版（28 页）](reports/fifth_delivery/mobile.pdf) · [完成清单](reports/fifth_delivery/CHECKLIST.md) · [源码、复核命令与 Skill 实录](reports/fifth_delivery/README.md)
+
+七组结果来自已有实验，不是讲义固定结构的严格复现。实际 STFT 为 `9×17×17`，讲义为 `9×9×29`；编码器、汇聚前门控与交叉注意力的差异见报告 01–02。无需训练即可执行 `python -B -X utf8 reports/fifth_delivery/verify.py`。下一步由学生对照第 07–12 节核实案例与个人结论。

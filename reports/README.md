@@ -26,3 +26,5 @@
 ## 第五次学习多视图实验
 
 [实验结果、16 页中文报告与复现](fifth_v1/README.md) · [21 组逐运行结果](fifth_v1/tables/runs.csv) · [14 组配对比较](fifth_v1/tables/paired.csv) · [60 项校验清单](fifth_v1/SHA256SUMS)。
+
+**讲义对照版**：[桌面 PDF](fifth_delivery/report.pdf) · [窄屏 PDF](fifth_delivery/mobile.pdf) · [逐项清单](fifth_delivery/CHECKLIST.md) · [Skill 使用实录](fifth_delivery/skill_usage.md) · [编辑源文件与核验](fifth_delivery/README.md)。两版共享正文，含两对训练图、三个测试反例与讲义八题。保留原始实验，未按讲义新训。

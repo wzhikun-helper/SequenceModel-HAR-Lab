@@ -89,3 +89,7 @@ Git 列固定的是归档提交。运行时源码或预备提交以该行 SHA-25
 | X | 44 | `X_seed44` | 97.124 | 96.684 | 257,830 |
 
 Run ID 对应本地 `outputs/fifth_v1/formal/<Run ID>`。R、I、C、Gpost、Gpre、X 各含 Best/Last 权重，D 关联同种子 R/I 的 Best。指标、历史和清单的公开核验与本机逐预测核验均由归档入口提供。
+
+### 第五次学习讲义核对（沿用上述 Run ID）
+
+[交付版](../reports/fifth_delivery/README.md)沿用 `3951d67` 全部结果，没有新增训练、选模或测试。讲义要求的 STFT 为 `9×9×29`，实际为 `9×17×17`；两侧编码器、Gpre 的局部配对与 X 的分类路径也存在差异。严格复现记为 **PARTIAL**。[要求与证据对照](../reports/fifth_delivery/CHECKLIST.md) · [七组结果和案例](../reports/fifth_delivery/report.pdf)

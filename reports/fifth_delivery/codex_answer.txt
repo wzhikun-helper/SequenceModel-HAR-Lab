@@ -1,0 +1,8 @@
+命令输出（逐字）：
+
+```text
+PUBLIC_PASS: 60 files, 15 chart sets, 21 runs, 439 epochs, 126 class rows, 14 paired comparisons
+```
+
+- D 未重新训练；增量训练时间为 0，复用对应种子的 R/I 最优检查点。
+- 逐样本预测保存在本地 `data/` 与 `outputs/fifth_v1/`。

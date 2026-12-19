@@ -38,3 +38,10 @@ description: Audit or summarize archived SequenceModel-HAR-Lab runs, generate a 
 配置与流程图冻结于 `eaaeb86`，模型和训练入口通过 18 份运行身份的 SHA-256 关联。历史来源按各自记录追溯。`fifth_pipeline.py` 固定使用 `outputs/fifth_v1`，`fifth_figures.py` 固定使用历史分析和图目录。新实验使用独立副本与新配置。`fifth_analyze.py --out <新目录>` 会执行固定示例前向，`fifth_report.py --out <新目录>` 以历史输入摘要核对本次专用解读，目标目录需已有 `figures/`。详细命令、保护行为和来源见归档说明。
 
 科研专题第 17—20 节已有学生确认预习的记录，详细笔记待归档。八道理解题按已有材料归纳，学生原话与工程推导的出处依现有档案登记。
+
+### 第五次学习：讲义核对与只读交付
+
+1. 先按[对照清单](../../../reports/fifth_delivery/CHECKLIST.md)核对讲义与实际 STFT、编码器、Gpre 和 X。按窗口身份、标签及受试者核对两种表示。不能把实际 `9×17×17` 的结果登记为讲义 `9×9×29` 的成绩。
+2. 从已存 R、I 单分支开始，按同种子比较 C 的特征拼接与 D 的概率平均，再查 Gpost、Gpre、X。验证集选模；测试集只读已存结果。按两个方向查坐站错分，分别展示纠错与引错。D 没有独立训练轮次。
+3. 按[交付说明](../../../reports/fifth_delivery/README.md)从同一份 TeX 在新目录生成双版；对照原始表格、题干及样本，检查每页边界、字体和图文位置。在仓库根目录运行 `python -B -X utf8 reports/fifth_delivery/verify.py`，它检查发布文件与已存渲染记录，不重新渲染。
+4. 保留[本次核查的原始提示和答复](../../../reports/fifth_delivery/skill_usage.md)。明确区分主动读取、自动加载与训练当天记录；不为展示 Skill 重复训练、评估或补造历史对话。
